@@ -1,0 +1,3 @@
+# Files named in reports but absent from the repository.
+# Regenerate with: python3 scripts/audit_refs.py --update
+# Each line is  <document>: <missing filename>.

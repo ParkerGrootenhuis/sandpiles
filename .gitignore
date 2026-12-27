@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# C / C++ build outputs
+build/
+*.o
+*.obj
+*.out
+# ...but files in a project's data/ folder are committed data, never build outputs
+!research/**/data/*.out
+*.exe
+*.a
+*.so
+*.dSYM/
+
+# Large generated outputs (regenerate from the project code instead)
+*.bin
+*.dump
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp

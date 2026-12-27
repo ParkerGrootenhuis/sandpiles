@@ -205,7 +205,7 @@ Steps 3 and 4 rest on the equation for the classic limit: [Pegden and Smart](htt
 
 **In one dimension** the same question has a complete answer. The leading term, a₁(n) ~ (2 − √2) n², goes back to Durand-Lose in the 1990s, and the running pile stays about 7.6% short of the settled one for ever: see [the endless source on a line](ONE_DIMENSION.md). There is even an [exact formula for every arrival time](LINE_EXACT.md), governed by Pell's equation [Theorem, draft proof].
 
-[Run the interactive simulation](https://parkergrootenhuis.github.io/sequence-dynamics-research/research/sandpile-source/media/two-walkers.html), which also works on a phone, or [watch the video](media/two-walkers.mp4). The simulation is one [self-contained file](media/two-walkers.html), so it can also be downloaded and opened offline.
+[Run the interactive simulation](https://parkergrootenhuis.github.io/sandpiles/research/sandpile-source/media/two-walkers.html), which also works on a phone, or [watch the video](media/two-walkers.mp4). The simulation is one [self-contained file](media/two-walkers.html), so it can also be downloaded and opened offline.
 
 **In three or more dimensions** the running pile has the classic pile's limit, as in two, and a_d(n) grows like a constant times nᵈ. See [every dimension d ≥ 2](ALL_DIMENSIONS.md) [Theorem, draft proof].
 
@@ -231,4 +231,4 @@ Much is known about the related pile that starts with a fixed number of grains a
 
 In CI these are `sandpile-identity`, `sandpile-terms` (the first 200 terms), `sandpile-edge` and `sandpile-rings` (rings up to 200), `sandpile-structure` and `sandpile-limit-lemmas` (rings 50 and 100), `sandpile-local-settling`, `sandpile-walk-estimates`, `sandpile-remaining-topples` (rings up to 100), `sandpile-one-dimension`, `sandpile-line-exact` and `sandpile-three-dimensions` (distances up to 20), on every push. The proofs above are written by hand; the program checks their statements in small cases and is not part of the proofs.
 
-[Back to the research index](../README.md)
+[Back to the overview](../../README.md)

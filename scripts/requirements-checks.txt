@@ -1,0 +1,4 @@
+# Third-party packages some checks need (installed in CI before the checks run).
+# Pinned so a regenerated output that is compared byte for byte stays stable.
+numpy==2.5.5
+scipy==1.18.1

@@ -1,0 +1,27 @@
+# Verification checks, one per line:  tier <TAB> name <TAB> working directory <TAB> command
+#
+# tier=fast    A minute or two at most. Standard library, plus g++ and the pinned packages in
+#              scripts/requirements-checks.txt where a row needs them. Runs on every push.
+# tier=slow    Takes longer. Run by hand. There are none yet.
+# tier=manual  Needs pip installs, downloads or hours of compute. Not automated;
+#              the command is recorded so it is not lost. Run it by hand before a release.
+#
+# Commands run with `bash -o pipefail -c` from the working directory, which is relative to
+# the repository root; $REPO_ROOT is the absolute repository root. A checker that prints
+# its verdict but exits 0 either way should be piped through $REPO_ROOT/scripts/expect.sh,
+# so the verdict decides pass or fail. Keep assertions enabled: do not add -O to python3.
+# Add a project here when you add its checker. See CONVENTIONS.md.
+fast	audit-links	.	python3 scripts/audit_links.py
+fast	audit-refs	.	python3 scripts/audit_refs.py
+fast	sandpile-identity	.	python3 research/sandpile-source/code/check_identity.py
+fast	sandpile-terms	.	d=$(mktemp -d) && g++ -O2 -std=c++17 -o "$d/s" research/sandpile-source/code/sandpile.cpp && "$d/s" 200 | cmp - <(head -n 200 research/sandpile-source/data/b328506.txt)
+fast	sandpile-edge	.	d=$(mktemp -d) && g++ -O2 -std=c++17 -o "$d/e" research/sandpile-source/code/edge.cpp && "$d/e" 200 | scripts/expect.sh "^PASSED"
+fast	sandpile-rings	.	d=$(mktemp -d) && s=research/sandpile-source && g++ -O2 -std=c++20 -pthread -o "$d/r" $s/code/rings.cpp && "$d/r" 200 1 "$d/x" && cmp "$d/x.rings.tsv" <(head -n 201 $s/data/rings_2000.tsv) && python3 $s/code/rings_test.py | cmp - $s/data/rings_test.txt
+fast	sandpile-structure	.	python3 research/sandpile-source/code/check_structure.py
+fast	sandpile-limit-lemmas	.	d=$(mktemp -d) && g++ -O2 -std=c++17 -o "$d/l" research/sandpile-source/code/limit_lemmas.cpp && "$d/l" 100 50 100 | scripts/expect.sh "^PASSED"
+fast	sandpile-local-settling	.	d=$(mktemp -d) && g++ -O2 -std=c++17 -o "$d/l" research/sandpile-source/code/local_settling.cpp && "$d/l" 24 | scripts/expect.sh "^PASSED"
+fast	sandpile-walk-estimates	.	python3 research/sandpile-source/code/check_walk_estimates.py | scripts/expect.sh "^PASSED"
+fast	sandpile-remaining-topples	.	d=$(mktemp -d) && g++ -O2 -std=c++17 -o "$d/r" research/sandpile-source/code/remaining_topples.cpp && "$d/r" 25 50 100 | scripts/expect.sh "at most 295 owed" "^PASSED"
+fast	sandpile-one-dimension	.	d=$(mktemp -d) && g++ -O2 -std=c++17 -o "$d/o" research/sandpile-source/code/one_dimension.cpp && "$d/o" 200000 1000 | scripts/expect.sh "distance 1000 first reached at step 585786" "^PASSED"
+fast	sandpile-line-exact	.	python3 research/sandpile-source/code/line_exact.py | scripts/expect.sh "sign lemma holds for n up to 511" "^PASSED"
+fast	sandpile-three-dimensions	.	d=$(mktemp -d) && g++ -O2 -std=c++17 -o "$d/t" research/sandpile-source/code/three_dimensions.cpp && "$d/t" 5 10 20 | scripts/expect.sh "distance 20 at step 27181" "^PASSED"
