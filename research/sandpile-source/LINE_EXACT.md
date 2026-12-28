@@ -1,6 +1,6 @@
 # The endless source on a line: exact arrival times
 
-**Status: draft proof, not independently reviewed.** Proposed by ChatGPT in [issue 66](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/issues/66). Claude checked every step by hand, tested it with separate programs, and wrote this version. The proof uses whole numbers only, apart from one small finite check, and no published theorem.
+**Status: the formula is a Theorem, checked by [Lean](lean/README.md); the size of the error is a draft proof.** Neither has been reviewed by a person. Proposed by ChatGPT in [issue 66](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/issues/66). Claude checked every step by hand, tested it with separate programs, and wrote this version. The shorter proof in part 4 was found by Claude while putting the formula into Lean, on 28 December 2026. The proof of the formula comes down to whole numbers and uses no published theorem.
 
 ## The result
 
@@ -8,7 +8,7 @@ On the [line](ONE_DIMENSION.md), the origin topples at every step, and every oth
 
 1, 3, 6, 10, 15, 22, 29, 38, 48, 59, 72, 85, 100, 115, 132, …
 
-**[Theorem, draft proof]** Let n ≥ 1, p = 2n − 1, and let k be the whole number nearest to p/√2. Then
+**[Theorem, checked by Lean]** Let n ≥ 1, p = 2n − 1, and let k be the whole number nearest to p/√2. Then
 
     a(n) − a(n−1) = 2(p − k)                    if n > 1 and p² − 2k² = ±1,
     a(n) − a(n−1) = 2(p − ⌊p/√2⌋) − 1           otherwise.
@@ -17,15 +17,22 @@ The first case, a **tie**, occurs when p = 3, 7, 17, 41, 99, …, that is n = 2,
 
 **[Theorem, draft proof]** The error a(n) − (2 − √2)n² is at most 4(1 + log₂ n) in size, and it is unbounded in both directions: along one sequence of n it is asymptotic to ln n / (4 ln(1+√2)) ≈ 0.2836 ln n, and along another to −0.2836 ln n.
 
-So the error stays tiny but not bounded. This answers the question left open on the [one-dimensional page](ONE_DIMENSION.md). A single a(n) takes about log n steps of arithmetic, by the reciprocity rule in part 4: for example a(10¹⁸) = 585786437626904951198311275790301923.
+So the error stays tiny but not bounded. This answers the question left open on the [one-dimensional page](ONE_DIMENSION.md). A single a(n) takes about log n steps of arithmetic, by the identity in part 4: for example a(10¹⁸) = 585786437626904951198311275790301923.
 
 ## What was known before
 
 **Durand-Lose** studied an empty one-dimensional pile of stacks that receives one grain on its first stack at every step: [*Grain sorting in the one-dimensional sand pile model*](https://www.complex-systems.com/abstracts/v10_i03_a03/) (Complex Systems, 1996) and [*Parallel transient time of one-dimensional sand pile*](https://doi.org/10.1016/S0304-3975(97)00073-X) (Theoretical Computer Science 205, 1998). It is the same system. If v(i) are the heights of the stacks, the differences s(i) = v(i) − v(i+1) follow exactly the rule above: with f(i) = 1 when s(i) ≥ 2 and f(0) = 1, the update v′(i) = v(i) + f(i−1) − f(i) gives s′(i) = s(i) + f(i−1) − 2f(i) + f(i+1).
 
-His papers contain, for n grains, the two parts of slope 2 and 1 with lengths in the ratio √2, and the length √((2+√2)n/2). So **the leading term a(n) ~ (2 − √2)n² and the two regions are his**. He also describes signals that travel through the pile and sometimes meet at the same moment; the two walkers below correspond to two of them, and the ties to such meetings.
+**Read first-hand: the 1996 paper.** It already has the machinery of parts 1 and 2 below. Its Section 3 describes a pile by two signals L and R on the two sides of a middle border M. L bounces at the left border, R at the right one, where the pile gets one longer. When L meets M, M moves one place to the right; when R meets M, one to the left. All three may meet at the same moment, "exactly synchronous" or not. L and R are the two walkers here, M is the separator b, and the exact meetings are the ties. So **the race is his**, as are the two parts of slope 2 and 1 with lengths in the ratio √2, the length √((2+√2)n/2) after n grains, and with it the leading term a(n) ~ (2 − √2)n². His proof of the ratio there goes over to a differential equation, and he refers to his thesis for a full one.
 
-As far as could be seen, his papers give no exact times, no condition for simultaneous meetings, and no error estimate for the length. They were consulted through automated summaries, and the full proof of the ratio is in his thesis, which was not consulted. No priority is claimed for what follows.
+The 1996 paper gives no exact times, no condition for the exact meetings, and no error estimate. The 1998 paper was seen only through summaries, and the thesis not at all.
+
+**The number theory.** By the theorem, a(n) is, up to 0 or 1, n² minus twice a sum of whole parts of multiples of an irrational number. Such sums are classical.
+
+- That they satisfy a rule relating n to about n(√2 − 1), as in part 4, is a known technique: counting lattice points under a line in two ways. For the sums of ⌊j√2⌋ such a rule stands in [OEIS A194102](https://oeis.org/A194102) (M. F. Hasler, 2022). The identity in part 4 is a relative of it. In that exact form, with the ties included, it was not found.
+- That their error is unbounded and can be as large as a constant times ln n is known for the plain sums Σ({kα} − ½): see Brown and Shiue, *Sums of fractional parts of integer multiples of an irrational* (J. Number Theory 50, 1995; seen as an abstract), and the introduction of [Duke, *On sums of fractional parts*](https://www.math.ucla.edu/~wdduke/preprints/sums.pdf). So part 6 is what one would expect.
+
+**What was not found:** the exact arrival times, and their connection with Pell's equation. The numbers a(n) and their gaps are not in the OEIS (searched on 28 December 2026). A search can miss things, so no priority is claimed.
 
 ## 1. The pile is run by two walkers
 
@@ -82,44 +89,52 @@ The next m is the same after a turn and one larger after a tie. As X grows by �
 
 ## 4. Proof of the sign lemma
 
-**Notation.** α = √2 − 1, β = (1 − α)/2, z(i) = ⌊αi + β⌋, S(n) = z(1) + … + z(n). The solutions of p² − 2q² = ±1 in positive whole numbers are p + q√2 = (1+√2)ʲ, j ≥ 1. All these p are odd; let h(j) = (p + 1)/2, so h = 1, 2, 4, 9, 21, …. Let E(n) be 1 if the number of h(j) ≤ n with j ≥ 2 is odd, and 0 otherwise.
+In this part a(n) stands for A(n), the sum of the gaps as the theorem states them. Nothing here is about sand.
 
-The ordinary gap at i equals 2i − 1 − 2z(i). At h(j), j ≥ 2, the exceptional gap is larger by 1 for even j and smaller by 1 for odd j. Hence
+**The gaps in whole numbers.** For n ≥ 1 and k ≥ 0:
 
-    A(n) = n² − 2S(n) + E(n).
+- if 2k² + 1 < (2n+1)² and (2n+1)² + 1 < 2(k+1)², then a(n+1) − a(n) = 2(2n+1) − 2k − 1;
+- if (2n+1)² − 2k² = ±1, then a(n+1) − a(n) = 2(2n+1) − 2k.
 
-**Reciprocity.** Let u = z(n). Count the pairs (i, j) with i ≤ n and 1 ≤ j ≤ z(i) by j instead of i. Since 1/α = 2 + α, j ≤ z(i) means i > 2j − 1 + z(j). So S(n) = nu − u² − S(u), and
+**Identity.** Let b, e ≥ 1 with 2(e+1)² > (2b−1)² + 1 and 2(e−1)² + 1 < (2b+1)². Call such a pair *close*; it means that e is within about 1.7 of b√2. Then
 
-    A(n) + A(u) = n² − 2nu + 3u² + E(n) + E(u).                                (1)
+    a(b+e) + a(b) = 2b² + e² + 1.                                              (1)
 
-With f(n) = A(n) − (2 − √2)n² this reads
+*Proof.* By induction on 2b + e. For b = e = 1 it says 3 + 1 = 4. Otherwise compare e² with 2b² − 2b.
 
-    f(n) + f(u) = (αn − u)²/α + E(n) + E(u).                                    (2)
+- *e² > 2b² − 2b + 1.* Then (b, e−1) is close too. Going from it to (b, e), the right side of (1) grows by 2e − 1. The left side grows by the gap at b + e, which is 2e − 1 by the first rule, with k = 2b + e − 1.
+- *e² < 2b² − 2b.* Then (b−1, e+1) is close. The sum b + e stays the same. The right side grows by 4b − 2e − 3, and so does a(b), by the first rule with k = e.
+- *e² = 2b² − 2b or 2b² − 2b + 1.* Now (2b−1)² − 2e² = ±1. Then (b−1, e) is close, and both b and b + e have a gap of the second kind, with k = e and k = 2b + e − 1. Together they are 4b − 2, by which the right side grows as well. ∎
 
-Here |αn − u| ≤ 1/√2 and u ≤ n/2, so repeating it down to 0 gives |f(n)| ≤ 4(1 + log₂ n).
+**What it does to F.** Let F and H be as in part 3. For a close pair (b, e), put n = b + e and m = 2b + e + 1. By (1), and by multiplying out,
 
-**Small n.** For n ≤ 511 the lemma is checked by whole-number arithmetic, by [code/line_exact.py](code/line_exact.py).
+    F(n, m) = −F(b, e),        H(n, m) = −H(b, e).                             (2)
 
-**Larger n**, by induction. Let n ≥ 512 and δ = X − m, so |δ| < 1. Expanding,
+**The lemma.** For n < 50 it is checked by whole-number arithmetic. Let n ≥ 50, and suppose it holds for all smaller n. As F(n, m) decreases in m, the lemma for a row gives the sign of F at every m ≥ n in it, not only at the two next to X. Write f = ⌊X⌋, c = f − n − 1 and e = 2n − f, so that n = c + 1 + e. The two numbers next to X are f and f + 1, and by (2) they belong to the pairs (c, e+1) and (c+1, e).
 
-    F(n, m) = f(n) − (1+√2)/4 + (αn + (1+√2)/2) δ − δ²/2,       H = 2δ(X + m).
+*At f + 1.* If (e+1)² > 2c² + 2c + 1, the pair (c+1, e) is close, and (2) gives the result. If not, then (c, e+1) is close and H(c, e+1) ≥ −1. So F(c, e+1) ≥ 0 and F(n, f) ≤ 0, and F(n, f+1) is smaller still. And H(n, f+1) < −1 here.
 
-*If |δ| ≥ ¼*, the term with δ is larger than all the others together, since αn/4 > 4(1 + log₂ n) + 2. So F and H have the sign of δ, and |H| > 1.
+*At f.* There are three cases.
 
-*If |δ| < ¼*, let b = m − n − 1 and m′ = 2n + 1 − m = n − b. Then:
+- *e² < 2c² + 2c.* The pair (c, e+1) is close, and (2) gives the result. In the other two cases H(n, f) > 1, and F(n, f) > 0 is to be shown.
+- *2c² + 2c ≤ e² < 2c² + 2c + 2e − 1.* Look at the row before. The pair (c, e) is close and H(c, e) ≤ 1, so F(c, e) ≤ 0, and F(n−1, f−1) ≥ 0. From there to F(n, f) one adds the gap at n and takes away n − 1. The gap is larger than n − 1.
+- *e² ≥ 2c² + 2c + 2e − 1.* Look one place further. The pair (c+1, e) is close, so F(n, f+1) = −F(c+1, e). Here H(c+1, e+1) < −1, so F(c+1, e+1) < 0, and F(c+1, e) = F(c+1, e+1) + e − c < e − c. Finally F(n, f) = F(n, f+1) + c + 2 > 2c + 2 − e > 0. ∎
 
-- z(n) = b, because αn + β = b + δ + 1 − α lies strictly between b and b + 1.
-- E(n) + E(b) = 1. Indeed αh(j) + β = h(j−1) + ε with |ε| < 0.13 for j ≥ 2. So z takes n strictly between h(j) and h(j+1) to a number from h(j−1) to h(j) − 1, which passes exactly one h fewer. And n is not itself an h(j): for n = h(j) the distance from X to the nearest whole number is more than ¼.
-- (2b+1)² − 2m′² = −H, and (2b+1)/√2 − m′ = −(1+√2)δ, which is less than 1 in size. So m′ is next to (2b+1)/√2, and 1 ≤ b < n: the lemma holds for (b, m′) by induction.
-- By (1), F(n, m) + F(b, m′) = A(n) + A(b) − (n² − 2nb + 3b² + 1) = 0.
+## 5. The error is at most logarithmic
 
-So F and H both change sign from (b, m′) to (n, m), and the lemma for one gives it for the other, including the case H = ±1. ∎
+Put α = √2 − 1 and f(n) = a(n) − (2 − √2)n². With n = b + e and ξ = αn − b, the identity (1) reads
 
-## 5. The error is unbounded
+    f(n) + f(b) = 1 + ξ²/α.                                                    (3)
 
-Start with n₀ = 10 and let n(i+1) = 2n(i) + z(n(i)) + v, with v = 1 for even i and v = 0 for odd i: 10, 25, 60, 145, …. Let ξ(i) = αn(i) − z(n(i)). Then αn(i+1) − n(i) = α(v − ξ(i)). From ξ(1) on, the values stay in [0.35, 0.51] for odd i and in [−0.22, −0.14] for even i. Both ranges lie within [−β, 1−β), so z(n(i+1)) = n(i) and ξ(i+1) = α(v − ξ(i)).
+Here ξ = α(e − b√2). For n ≥ 6 let b be the whole number nearest to αn. Then |ξ| ≤ ½, so |e − b√2| < 1.21 and the pair is close. Hence |f(n)| ≤ 1.61 + |f(b)|, and b ≤ n/2. For n ≤ 5, |f(n)| < 1. So |f(n)| ≤ 1 + 1.61 log₂ n, which is less than the 4(1 + log₂ n) of the theorem.
 
-None of the n(i) with i ≥ 1 is an h(j): for those, the corresponding value is within 0.02 of −0.29 or 0.71. So E(n(i)) + E(n(i−1)) = 1 as in part 4, and (2) gives f(n(i)) + f(n(i−1)) = 1 + ξ(i)²/α. The ξ tend to ½ for odd i and to −α/2 for even i. Subtracting two such equations, f grows by (1 − α²)/(4α) = ½ in the limit, each time i goes from one odd number to the next, and falls by ½ between even ones. In the same two steps ln n grows by 2 ln(1+√2). ∎
+The same rule computes a single a(n): a(n) = n² − 2nb + 3b² + 1 − a(b).
+
+## 6. The error is unbounded
+
+Start with n₀ = 10. For i ≥ 0 let n(i+1) = 2n(i) + z(n(i)) + v, with z(n) = ⌊αn + (1 − α)/2⌋, v = 1 for even i and v = 0 for odd i: 10, 25, 60, 145, …. Let ξ(i) = αn(i) − z(n(i)). Then αn(i+1) − n(i) = α(v − ξ(i)). From ξ(1) on, the values stay in [0.35, 0.51] for odd i and in [−0.22, −0.14] for even i. So z(n(i+1)) = n(i) and ξ(i+1) = α(v − ξ(i)).
+
+With b = n(i−1) and n = n(i), |e − b√2| = |ξ(i)|/α < 1.24, so the pair is close and (3) gives f(n(i)) + f(n(i−1)) = 1 + ξ(i)²/α. The ξ tend to ½ for odd i and to −α/2 for even i. Subtracting two such equations, f grows by (1 − α²)/(4α) = ½ in the limit, each time i goes from one odd number to the next, and falls by ½ between even ones. In the same two steps ln n grows by 2 ln(1+√2). ∎
 
 For i = 129, a number of 51 digits, the error is 32.88, or 0.28332 ln n; the limit is 0.28365.
 
@@ -127,7 +142,11 @@ For i = 129, a number of 51 digits, the error is 32.88, or 0.28332 ln n; the lim
 
     a(n) − (2 − √2)n² = 2 Σ_{k=1..n} ( {(2k−1)/√2} − ½ ) + E(n),
 
-with { } the fractional part. Sums of this kind have a long history, and logarithmic growth is typical for numbers like √2. So once the exact formula is known, part 5 is not surprising. Whether its two constants follow from known results was not settled.
+with { } the fractional part, and E(n) = 1 if the number of ties up to n is odd, and 0 otherwise. Whether the two constants of part 6 follow from [known results](#what-was-known-before) about such sums was not settled.
+
+## The proof in Lean
+
+[lean/](lean/README.md) has the theorem on the gaps, for every n, starting from the toppling rule itself. It follows parts 1 to 4. Parts 5 and 6 are not in Lean.
 
 ## Tests
 
@@ -137,10 +156,11 @@ with { } the fractional part. Sums of this kind have a long history, and logarit
 | Two walkers with bits, against the formula, to distance 100,000 | all gaps right |
 | The race of part 2, to distance 1,000,000 | all gaps right |
 | Sign lemma, to n = 100,000 | holds |
+| Identity (1), all close pairs with b up to 2,000 | holds |
 | Descriptions of parts 1 and 2, bit by bit, to distance 100 | hold |
 | Durand-Lose's stacks against this pile, 60,000 steps | same |
 | Reciprocity against the summed gaps, to 300,000 | same |
 
-[code/line_exact.py](code/line_exact.py) contains the finite check needed by the proof, and shorter versions of the others; it runs in CI as `sandpile-line-exact`. [code/line_walkers.cpp](code/line_walkers.cpp) makes the first two tests (2 min; output in [data/line_walkers.txt](data/line_walkers.txt)). Only the 511-case check is part of the proof.
+[code/line_exact.py](code/line_exact.py) contains the finite check needed by the proof (n < 50), and shorter versions of the others; it runs in CI as `sandpile-line-exact`. [code/line_walkers.cpp](code/line_walkers.cpp) makes the first two tests (2 min; output in [data/line_walkers.txt](data/line_walkers.txt)). Only the check for n < 50 is part of the proof, and Lean does it too.
 
 [Back to the line](ONE_DIMENSION.md) · [Sandpile page](README.md)

@@ -23,7 +23,7 @@ The proofs have [not been peer reviewed](#how-this-research-was-produced). Each 
 | How large is C? | Between about 1.22 and 1.24 | **Empirical** | [The constant](research/sandpile-source/README.md#results) |
 | How does the time depend on the number of grains? | t = (N/4π)(ln N + B) + o(N), with B about 0.222 | **Theorem, draft proof**; the value of B is measured | [Mass law](research/sandpile-source/MASS_LAW.md) |
 | And in three or more dimensions? | The limit is the classic one there too | **Theorem, draft proof** | [All dimensions](research/sandpile-source/ALL_DIMENSIONS.md) |
-| And on a line? | An exact formula for every arrival time | **Theorem, draft proof** | [Exact arrival times](research/sandpile-source/LINE_EXACT.md) |
+| And on a line? | An exact formula for every arrival time | **Theorem**, [checked by Lean](research/sandpile-source/lean/README.md) | [Exact arrival times](research/sandpile-source/LINE_EXACT.md) |
 
 **On a line** each site needs only two grains to topple. Sand first reaches site n at step 1, 3, 6, 10, 15, 22, 29, 38, 48, 59, … Two walkers on each side of the source decide which sites topple. The wait for the next site is almost always odd, and the exceptions, at sites 2, 4, 9, 21, 50, …, come from Pell's equation p² − 2k² = ±1. [Watch the walkers](https://parkergrootenhuis.github.io/sandpiles/research/sandpile-source/media/two-walkers.html), or see the [video](research/sandpile-source/media/two-walkers.mp4).
 
