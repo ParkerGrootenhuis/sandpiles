@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Exact arrival times on a line: whole-number checks for LINE_EXACT.md. Standard library only, a few seconds.
 
-sign_lemma(511) is part of the proof. Everything else is a test. Based on the script in issue 66.
+sign_lemma(49) is part of the proof. Everything else is a test. Based on the script in issue 66.
 """
 from decimal import Decimal, getcontext
 from math import isqrt, log
@@ -30,6 +30,21 @@ def sign_lemma(limit):
             h = p * p - 2 * m * m
             assert f == 0 if abs(h) == 1 else f * h > 0, (n, m)
     print("sign lemma holds for n up to", limit)
+
+
+def identity(limit):
+    """a(b+e) + a(b) = 2b^2 + e^2 + 1 for every close pair with b <= limit."""
+    a = [0]
+    for n in range(1, 3 * limit + 10):
+        a.append(a[-1] + gap(n))
+    pairs = 0
+    for b in range(1, limit + 1):
+        middle = isqrt(2 * b * b)
+        for e in range(max(1, middle - 4), middle + 5):
+            if 2 * (e + 1) ** 2 > (2 * b - 1) ** 2 + 1 and 2 * (e - 1) ** 2 + 1 < (2 * b + 1) ** 2:
+                assert a[b + e] + a[b] == 2 * b * b + e * e + 1, (b, e)
+                pairs += 1
+    print("identity holds for all", pairs, "close pairs with b up to", limit)
 
 
 def race(limit):
@@ -141,7 +156,7 @@ def errors():
     for i in range(130):
         if i in (1, 2, 128, 129):
             e = float(arrival(n) - (2 - root2) * n * n)
-            print(f"  part 5, i = {i}: n has {len(str(n))} digits, error {e:.4f}, error / ln n {e / log(n):.5f}")
+            print(f"  part 6, i = {i}: n has {len(str(n))} digits, error {e:.4f}, error / ln n {e / log(n):.5f}")
             if i > 100:
                 assert abs(abs(e) / log(n) - limit) < 0.013 and (e > 0) == (i % 2 == 1)
         bigger = 2 * n + z(n) + (1 if i % 2 == 0 else 0)
@@ -151,7 +166,8 @@ def errors():
 
 
 if __name__ == "__main__":
-    sign_lemma(511)
+    sign_lemma(49)
+    identity(2000)
     sign_lemma(20000)
     race(200000)
     bit_by_bit(60)
